@@ -600,7 +600,7 @@
       marcaActiva: st.marca || 'Todas las marcas',
       heroMarca: st.marca || '', onHeroMarca: e => setFiltro({ marca: e.target.value || null }),
       marcasSelect: MARCAS.map(m => ({ m: m.nombre })),
-      heroFoto: S.banner.foto || '', ...rotarBanner(c, st, S.banner),
+      heroFoto: S.banner.foto || '', bannerSub: S.banner.subtitulo || '', hayBannerSub: !!S.banner.subtitulo, bannerCta: S.banner.boton_contacto || '', hayBannerCta: !!S.banner.boton_contacto && !!(waNum || correo1), pedirPortada: () => lead('portada', S.banner.mensaje_contacto || 'Hola, vi su portal y quiero un comparativo para comprar un auto nuevo.'), ...rotarBanner(c, st, S.banner),
       fl: { presupuesto: fil.texto_presupuesto || 'Presupuesto', cualquiera: fil.texto_cualquiera || 'Cualquiera', pago: fil.texto_pago || 'Pago' },
       verPres: fil.mostrar_presupuesto !== false && PRES.length > 0, verPago: fil.mostrar_pago !== false && lst(fil.pagos).length > 0,
       presOpts: PRES.map((p, i) => ({ i: String(i), texto: p.texto })), presSel: st.pres == null ? '' : String(st.pres), onPres: e => setFiltro({ pres: e.target.value }),

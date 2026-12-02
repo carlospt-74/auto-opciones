@@ -73,6 +73,9 @@ content:
               - { name: titulo, label: Título (primera parte), type: string }
               - { name: resaltado, label: Palabra resaltada, type: string }
               - { name: titulo_fin, label: Final del título, type: string }
+              - { name: subtitulo, label: "Texto bajo el título", type: string, description: "Una o dos líneas que expliquen qué hace Auto-Opciones. Si lo dejas vacío, no se muestra." }
+              - { name: boton_contacto, label: "Botón de contacto (texto)", type: string, description: "Ej. Pide tu comparativo por WhatsApp. Abre WhatsApp (o el correo) con el mensaje de abajo. Si lo dejas vacío, el botón no se muestra." }
+              - { name: mensaje_contacto, label: "Mensaje que se envía con el botón de contacto", type: string }
               - { name: foto, label: "Foto única (respaldo)", type: image, description: "Se usa solo si la lista «Fotos del banner» está vacía. Horizontal, de unos 1600 × 900 px.", options: { path: assets/fotos, extensions: [jpg, jpeg, png, webp] } }
               - name: fotos
                 label: Fotos del banner (reel)
