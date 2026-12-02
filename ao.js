@@ -220,7 +220,7 @@
   }
   function registrarVista() {
     try {
-      const r = rutaVirtual(), base = location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, ''), url = base + r.url;
+      const r = rutaVirtual(), base = location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, ''), q = new URLSearchParams(), qs0 = new URLSearchParams(location.search); qs0.forEach((v, k) => { if (/^utm_(source|medium|campaign|term|content)$/i.test(k)) q.set(k.toLowerCase(), v); }); const url = base + r.url + (q.toString() ? '?' + q.toString() : '');  // conserva solo los parámetros UTM para que Umami vea de qué red llegó la visita
       if (url === ultimaVista) return;
       ultimaVista = url;
       enUmami(u => u.track(props => ({ ...props, url, title: 'Auto-Opciones · ' + r.titulo })));
