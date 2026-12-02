@@ -21,7 +21,7 @@ Cada vez que guardas, el cambio se publica solo en 1 o 2 minutos. Si no lo ves, 
   10. **Colores.**
   Cada grupo muestra una flecha y, a la derecha, un bote de basura: **no lo uses**; si borras un grupo, el CMS no te dejará guardar hasta que lo recuperes.
 - **Autos:** agrega, edita u oculta autos. Cada auto es un registro propio, agrupado en una **carpeta por marca** (por ejemplo `nissan`, `bmw`): toca una carpeta para abrirla y ver sus autos debajo. Se puede **ordenar** por marca, modelo, versión o precio. La marca y el tipo deben escribirse igual que en Marcas y en Filtros.
-- **Marcas:** nombre y logo de cada marca.
+- **Marcas:** nombre y logo de cada marca. En "Explora por marca" solo aparecen las marcas que tienen al menos un auto visible; una marca sin autos (o con todos ocultos) no se muestra, y vuelve a aparecer sola en cuanto le agregues un auto.
 - **Financieras:** tasa, comisión por apertura y seguro que usa el comparador, más datos opcionales (enganche desde, plazos, detalle, enlace y logo) que se muestran al tocar la financiera en Ofertas de crédito.
 - **Ofertas de crédito, Noticias y tips, Requisitos de crédito y Publicidad:** su contenido.
 
