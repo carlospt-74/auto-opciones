@@ -160,7 +160,7 @@
   const TEXTOS = {
     ver_ficha: 'Ver ficha técnica', ficha: 'Ficha técnica', precio_desde: 'Precio desde', cotizar_auto: 'Cotizar este auto',
     pedir_cotizacion: 'Pedir cotización', sin_autos: 'Te conseguimos un {marca} en cualquier agencia de Monterrey.',
-    ver_comparacion: 'Ver comparación', comparar: 'Comparar', en_comparador: 'En comparador', comparador_lleno: 'Comparador lleno',
+    ver_comparacion: 'Ver comparación', comparar: 'Comparar', en_comparador: 'En comparador', comparador_lleno: 'Comparador lleno', cmp_ayuda: 'Elige hasta 3 autos para ver su mensualidad estimada lado a lado.',
     enganche: 'Enganche', plazo: 'Plazo', mensualidad_estimada: 'Mensualidad estimada a',
     paso1: 'Paso 1 · Elige tu perfil', paso2: 'Paso 2 · Revisa tus documentos', paso3: 'Paso 3 · Solicita',
     condiciones: 'Condiciones generales', enviar_solicitud: 'Expediente completo · Enviar solicitud',
@@ -396,7 +396,7 @@
     const visibles = Math.min(Math.max(st.nVer || 0, AUTOS_INICIALES, iFicha + 1), lista.length);
     const hayMas = lista.length > visibles;
     const byId = id => AUTOS.find(a => a.id === id);
-    const cmp = (st.cmp || [AUTOS[0] && AUTOS[0].id, AUTOS[1] && AUTOS[1].id, null]).map(x => (x && byId(x)) ? x : null);
+    const cmp = (st.cmp || [null, null, null]).map(x => (x && byId(x)) ? x : null);
     const nCmp = cmp.filter(Boolean).length;
     const toggleCmp = id => { const a = cmp.slice(); const i = a.indexOf(id); if (i >= 0) a[i] = null; else { const j = a.indexOf(null); if (j < 0) return; a[j] = id; } set({ cmp: a }); };
     const scrollA = id => setTimeout(() => { const el = document.getElementById('sec-' + id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 60);
@@ -578,7 +578,7 @@
         : { rad: '32px', ov: 'hidden', minH: 'clamp(300px,32cqi,440px)', bg: 'repeating-linear-gradient(135deg,#FBF9F7 0 14px,#F3EEE9 14px 28px)', dir: 'row', alin: 'flex-end', gap: '0', pad: 'clamp(12px,2cqi,24px)',
             fpos: 'absolute', finset: '0', faspect: 'auto', frad: 'inherit',
             tpad: 'clamp(16px,2cqi,24px)', tcols: 'repeat(auto-fit,minmax(150px,1fr))', tgap: '16px', tw: 'min(100%,760px)', tsombra: '0 12px 32px rgba(31,52,102,.14)', tborde: '0 solid transparent' },
-      cmpCols: W < 760 ? 'repeat(3,max(250px,78cqi))' : 'repeat(3,minmax(240px,1fr))', cmpMin: W < 760 ? '0' : '760px', waBottom: st.page === 'inicio' ? '88px' : '20px',
+      cmpCols: W < 760 ? 'repeat(3,max(250px,78cqi))' : 'repeat(3,minmax(240px,1fr))', cmpMin: W < 760 ? '0' : '760px', waBottom: st.page === 'inicio' && nCmp > 0 ? '88px' : '20px',
       q: st.q || '', onQ: e => setFiltro({ q: e.target.value }), ordenSel, onOrden: e => setFiltro({ orden: e.target.value }),
       ordenOpts: [['', T.orden_relevancia], ['precio_asc', T.orden_precio_asc], ['precio_desc', T.orden_precio_desc], ['mensual', T.orden_mensual]].map(([v, t]) => ({ v, t })),
       mmaxSel: MMAX ? String(MMAX) : '', onMmax: e => setFiltro({ mmax: e.target.value }), mmaxOpts: MMAX_OPTS, verMmax: MMAX_OPTS.length > 0 && !esContado,
@@ -621,7 +621,7 @@
           leadCopiadoTxt: st.copiado ? (comp ? 'Mensaje y enlace copiados ✓' : 'Mensaje copiado ✓') : (comp ? 'Copiar mensaje y enlace' : 'Copiar mensaje')
         };
       })(),
-      hayCmp: nCmp > 0, compartirCmp, txtCompartir: T.compartir_comparacion, cmpFin: nCmp > 0 && !esContado, conFin: !esContado, haySeguro, leyendaSeguro: segOn ? ' ' + T.leyenda_seguro : '', segTitulo: T.seguro_interruptor,
+      hayCmp: nCmp > 0, cmpVacio: nCmp === 0, cmpAyuda: T.cmp_ayuda, cmpSlotMin: nCmp ? '300px' : '0', compartirCmp, txtCompartir: T.compartir_comparacion, cmpFin: nCmp > 0 && !esContado, conFin: !esContado, haySeguro, leyendaSeguro: segOn ? ' ' + T.leyenda_seguro : '', segTitulo: T.seguro_interruptor,
       segOpts: [{ label: 'Sí', active: segOn, inactive: !segOn, pick: () => set({ seg: true }) }, { label: 'No', active: !segOn, inactive: segOn, pick: () => set({ seg: false }) }],
       cardCols: S.autos.vista === 'cuadricula' ? 'repeat(auto-fit,minmax(min(100%,280px),1fr))' : W >= 760 ? 'minmax(300px,36%) minmax(0,1fr)' : 'minmax(0,1fr)', cardAlto: W >= 760 && S.autos.vista !== 'cuadricula' ? '260px' : '220px',
       buscar: () => scrollA('autos'), verCmp: () => scrollA('comparador'),

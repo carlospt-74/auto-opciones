@@ -27,7 +27,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;800&display=swap">
-<script src="ao.js?v=cms22"></script>
+<script src="ao.js?v=cms23"></script>
 <style>x-dc{display:none}body{margin:0;background:#fff}*{box-sizing:border-box}a{color:var(--ao-tx)}a:hover{color:var(--ao-1)}select,button,input{font-family:inherit}[role=button]:focus-visible,[role=checkbox]:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--ao-1);outline-offset:2px}details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}.ao-skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:var(--ao-azul);padding:12px 16px;border-radius:12px;font-weight:600;box-shadow:0 8px 24px rgba(31,52,102,.25)}.ao-skip:focus{left:8px}main:focus{outline:none}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@media print{[data-noprint]{display:none!important}body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}@media (max-width:760px),(pointer:coarse){button,select,input,[role=button]{min-height:44px}img[role=button]{min-height:0;padding:7px 0;box-sizing:content-box}footer a{display:inline-block;padding:12px 0}}@media (orientation:landscape) and (max-height:500px){[data-cabecera]{position:static!important}[data-cmpbar]{position:static!important;padding-top:4px!important;padding-bottom:4px!important;margin-bottom:8px}}</style>
 </helmet>
 <div ref="{{ rootRef }}" style="container-type:inline-size;position:relative;background:#fff;color:var(--ao-azul);font-family:Archivo,system-ui,sans-serif;font-size:15px;line-height:1.55">
@@ -95,7 +95,7 @@
 <sc-if value="{{ S.comparador.show }}" hint-placeholder-val="{{ true }}"><div id="sec-comparador" style="order:{{ S.comparador.order }};background:{{ S.comparador.bg }};padding-bottom:{{ S.comparador.pb }}">
 <section style="padding:clamp(40px,6cqi,80px) clamp(16px,5cqi,80px) 0">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px">
-<div><span style="font-size:13px;color:var(--ao-tx);font-weight:600">{{ cmpEtiqueta }} · {{ nCmpLabel }}</span><h2 style="margin:2px 0 0;font-weight:400;font-size:clamp(30px,4.4cqi,56px);letter-spacing:-.03em;line-height:1">{{ S.comparador.titulo }}</h2><sc-if value="{{ hayCmp }}"><button data-noprint onClick="{{ compartirCmp }}" style="margin-top:14px;border-radius:14px;background:#fff;color:var(--ao-azul);border:1px solid rgba(31,52,102,.3);padding:11px 16px;font-weight:600;font-size:14px;cursor:pointer">{{ txtCompartir }}</button></sc-if></div>
+<div><span style="font-size:13px;color:var(--ao-tx);font-weight:600">{{ cmpEtiqueta }} · {{ nCmpLabel }}</span><h2 style="margin:2px 0 0;font-weight:400;font-size:clamp(30px,4.4cqi,56px);letter-spacing:-.03em;line-height:1">{{ S.comparador.titulo }}</h2><sc-if value="{{ cmpVacio }}"><p style="margin:10px 0 0;font-size:15px;color:#56607A;max-width:46ch">{{ cmpAyuda }}</p></sc-if><sc-if value="{{ hayCmp }}"><button data-noprint onClick="{{ compartirCmp }}" style="margin-top:14px;border-radius:14px;background:#fff;color:var(--ao-azul);border:1px solid rgba(31,52,102,.3);padding:11px 16px;font-weight:600;font-size:14px;cursor:pointer">{{ txtCompartir }}</button></sc-if></div>
 <sc-if value="{{ conFin }}"><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end">
 <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#56607A">{{ T.enganche }}</span><div style="display:flex;gap:4px"><sc-for list="{{ engOpts }}" as="o" hint-placeholder-count="4"><sc-if value="{{ o.active }}"><span role="button" tabindex="0" aria-pressed="true" onClick="{{ o.pick }}" style="border-radius:14px;padding:7px 11px;font-size:13px;background:var(--ao-azul);color:#fff;cursor:pointer">{{ o.label }}</span></sc-if><sc-if value="{{ o.inactive }}" hint-placeholder-val="{{ true }}"><span role="button" tabindex="0" aria-pressed="false" onClick="{{ o.pick }}" style="border-radius:14px;padding:7px 11px;font-size:13px;background:#FBF9F7;border:1px solid rgba(31,52,102,.12);cursor:pointer">{{ o.label }}</span></sc-if></sc-for></div></label>
 <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#56607A">{{ T.plazo }}</span><div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{ plazoOpts }}" as="o" hint-placeholder-count="5"><sc-if value="{{ o.active }}"><span role="button" tabindex="0" aria-pressed="true" onClick="{{ o.pick }}" style="border-radius:14px;padding:7px 11px;font-size:13px;background:var(--ao-azul);color:#fff;cursor:pointer">{{ o.label }}</span></sc-if><sc-if value="{{ o.inactive }}" hint-placeholder-val="{{ true }}"><span role="button" tabindex="0" aria-pressed="false" onClick="{{ o.pick }}" style="border-radius:14px;padding:7px 11px;font-size:13px;background:#FBF9F7;border:1px solid rgba(31,52,102,.12);cursor:pointer">{{ o.label }}</span></sc-if></sc-for></div></label>
@@ -136,7 +136,7 @@
 </div>
 </sc-if>
 <sc-if value="{{ s.empty }}">
-<div style="border-radius:24px;border:1px dashed rgba(31,52,102,.35);padding:20px;display:flex;flex-direction:column;gap:10px;min-height:300px;scroll-snap-align:start">
+<div style="border-radius:24px;border:1px dashed rgba(31,52,102,.35);padding:20px;display:flex;flex-direction:column;gap:10px;min-height:{{ cmpSlotMin }};scroll-snap-align:start">
 <strong style="font-size:17px;font-weight:500">Agregar auto {{ s.n }}</strong>
 <select aria-label="Marca del auto {{ s.n }}" value="{{ s.marcaSel }}" onChange="{{ s.onMarca }}" style="border-radius:12px;border:1px solid rgba(31,52,102,.3);background:#fff;color:var(--ao-azul);padding:9px;font-size:16px"><option value="">Elige marca</option><sc-for list="{{ s.marcas }}" as="m"><option value="{{ m.m }}">{{ m.m }}</option></sc-for></select>
 <sc-if value="{{ s.hasMarca }}"><select aria-label="Modelo del auto {{ s.n }}" onChange="{{ s.onModelo }}" style="border-radius:12px;border:1px solid rgba(31,52,102,.3);background:#fff;color:var(--ao-azul);padding:9px;font-size:16px"><option value="">Elige modelo</option><sc-for list="{{ s.modelos }}" as="m"><option value="{{ m.id }}">{{ m.label }}</option></sc-for></select></sc-if>
@@ -276,7 +276,7 @@
 </section>
 </div></sc-if>
 
-<div data-noprint style="order:9999;height:120px"></div>
+<sc-if value="{{ hayCmp }}"><div data-noprint style="order:9999;height:120px"></div>
 <div data-noprint data-cmpbar role="region" aria-label="Comparador de autos" style="order:10000;position:sticky;bottom:16px;z-index:5;margin:0 clamp(12px,3cqi,40px);border-radius:14px;box-shadow:0 12px 32px rgba(31,52,102,.3);background:var(--ao-azul);color:#fff;padding:8px 8px 8px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
 <span style="font-size:13px;white-space:nowrap">{{ cmpEtiqueta }} · {{ nCmpLabel }}</span>
 <sc-if value="{{ wide }}"><div style="display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto">
@@ -286,7 +286,7 @@
 </sc-for>
 </div></sc-if><sc-if value="{{ narrow }}"><span style="flex:1"></span></sc-if>
 <button style="border-radius:14px;background:var(--ao-1);color:#fff;border:0;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap" style-hover="background:var(--ao-1h)" onClick="{{ verCmp }}">{{ T.ver_comparacion }}</button>
-</div>
+</div></sc-if>
 </div>
 
 </sc-if>
