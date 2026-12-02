@@ -101,7 +101,7 @@ En **Ofertas de crédito vigentes**, cada financiera de la fila inferior es un b
 ## Botón flotante de WhatsApp, horario y dirección
 - Cuando escribes el **WhatsApp** (grupo 7), aparece un botón redondo de WhatsApp en la esquina del sitio. Sin número, no aparece.
 - En el mismo grupo puedes agregar **Horario de atención** y **Dirección**, que se muestran en el pie de página solo si los llenas.
-- En **Redes y sitios**, las direcciones que empiezan con `https://` o `www.` se vuelven enlaces.
+- En **Redes y sitios**, las direcciones que empiezan con `https://` o `www.` se vuelven enlaces. Si la dirección es de Facebook, Instagram, TikTok, YouTube, LinkedIn o X, en el pie se muestra solo el nombre de la red (por ejemplo, "Instagram").
 
 ## Noticias y tips con su propia página
 En **Noticias y tips**, cada tarjeta se comporta según lo que llenes:
