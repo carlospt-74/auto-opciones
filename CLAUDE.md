@@ -13,11 +13,11 @@
 Auto-Opciones es un servicio de intermediación (broker) para comprar autos nuevos de agencia en Monterrey, N.L. El portal es una página estática con catálogo, calculadora de mensualidad, comparador y solicitud por WhatsApp. **No tiene servidor ni base de datos propia**: lo que se captura se envía abriendo WhatsApp o el correo con un mensaje prellenado. Los socios son Carlos (técnico) y Omar (negocio y ventas).
 
 ## 2. Reglas del proyecto
-- **El portal vive en la raíz del dominio** (`auto-opciones.com`), promovido el 31-oct-2026 por indicación de Carlos (con visto bueno de Omar). La ruta `/opciones/` se eliminó (da 404, sin redirección). **El `noindex` de `index.html` se quitó el 2-dic-2026 por indicación de Carlos** (sabiendo que el aviso de privacidad sigue en borrador) y se activó la línea `Sitemap` de `robots.txt`. Falta enviar `sitemap.xml` en Google Search Console. Carlos asumió los pendientes de la sección 10 al promover.
+- **El portal vive en la raíz del dominio** (`auto-opciones.com`), promovido el 31-oct-2026 por indicación de Carlos (con visto bueno de Omar). La ruta `/opciones/` se eliminó (da 404, sin redirección). **El `noindex` de `index.html` se quitó el 2-dic-2026 por indicación de Carlos** y se activó la línea `Sitemap` de `robots.txt`. El sitio se verificó en Google Search Console (archivo `google3094560e4bfe769f.html`, no borrarlo) y se envió `sitemap.xml`. Carlos asumió los pendientes de la sección 10 al promover.
 - Los cambios al portal (`index.html`, `ao.js`, `support.js`, `data/`, `assets/`) y a su configuración de CMS (`.pages.yml`) Carlos los autoriza subir directo. Cambios a este archivo, a `.github/` y a `tools/`: están permitidos solo cuando son necesarios para el portal; ante duda, preguntar.
 - **No inventar contenido de agencias ni de la empresa** (requisitos, precios, razón social, RFC, domicilio). Si falta, dejarlo marcado como pendiente.
 - **Precios y fotos de terceros**: no publicarlos sin permiso por escrito de la agencia o marca. Todo dato nuevo lleva su fuente y fecha.
-- El aviso de privacidad y los términos son borradores hasta que los valide un asesor legal: `aviso-de-privacidad.html` es una página de borrador (noindex, con banner) y no está enlazada en el pie.
+- `aviso-de-privacidad.html` se publicó el 2-dic-2026 por indicación de Carlos, **sin validación de un asesor legal**, y está enlazado en el pie (`contacto.legales` en `data/sitio.json`). Responsable: Carlos Pérez Torres (nombre comercial Auto-Opciones), "domicilio conocido" en Monterrey, N.L., C.P. 64000, sin RFC, por decisión de Carlos.
 - **El bot de WhatsApp (Assista Auto-Broker) está en otro repositorio** (`carlospt-74/notar-ia`), no aquí.
 
 ## 3. Estructura
@@ -30,7 +30,7 @@ data/autos/<marca>/     UN archivo JSON por auto (fuente de verdad de los autos)
 data/fotos-lum.json     datos de luminosidad de fotos; los lee ao.js
 assets/{fotos,iconos,marcas}  y logo.svg, favicon*, AutoOpciones_og.png (imagen de redes)
 AutoOpciones_Logo/      logos y favicons (el portal usa 02_solo-texto y 06_favicon)
-aviso-de-privacidad.html  borrador (noindex, con banner); no está enlazado en el pie
+aviso-de-privacidad.html  aviso de privacidad publicado (2-dic-2026), enlazado en el pie
 404.html, robots.txt, sitemap.xml
 GUIA-CMS.md             guía para Carlos y Omar. Actualízala cuando cambies algo visible en el CMS
 .pages.yml              configuración de Pages CMS (única copia)
@@ -75,7 +75,7 @@ Umami Cloud y Cloudflare Web Analytics, configurados en el grupo 9 del CMS (`ana
 Trabajar en la rama que asigne la sesión → commits pequeños con mensaje en español → PR a `main` → fusión con squash → volver a alinear la rama con `main` (`git fetch origin main && git checkout -B <rama> origin/main` y `git push --force-with-lease`). No crear PR si Carlos no lo pide; no empujar a otras ramas. Si el hook de Git avisa de commits sin subir tras alinear la rama, es solo que la rama remota quedó atrás: `git push` normal.
 
 ## 10. Pendientes técnicos abiertos
-- `noindex` quitado el 2-dic-2026 (ver 2); falta dar de alta el sitio en Google Search Console. Sigue pendiente validar el aviso de privacidad con un asesor legal (razón social, RFC y domicilio sin definir), que debe mencionar la analítica activa (Umami y Cloudflare); enlazarlo en el pie cuando esté validado.
+- Aviso de privacidad publicado sin validación legal (ver 2): pendiente que un asesor revise domicilio (los Lineamientos de 2013 piden domicilio completo), datos sensibles, consentimiento para transferencias a agencias y financieras, y el tratamiento fuera de México por Umami y Cloudflare.
 - Carlos asumió al promover (31-oct-2026): permiso por escrito de agencias y marcas para los precios y fotos de los autos (no confirmado en el repositorio); noticias con "texto sugerido" sin revisar; requisitos, tasas y ofertas de ejemplo sin validar.
 - Foto de noche del banner: `assets/fotos/fotomty2.jpg` tiene origen y licencia sin confirmar; reemplazarla por una con licencia. Las otras 4 fotos del reel son de Pexels (fuente en "Autor y fuente" del CMS).
 - Financieras: tasas de Santander, Scotiabank y Banregio salen de ofertas ya vencidas; Banamex y HSBC están ocultas sin tasas oficiales vigentes (HSBC Inmediauto aparece cerrado a nueva originación en la ficha de CONDUSEF).

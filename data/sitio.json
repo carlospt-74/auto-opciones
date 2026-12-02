@@ -310,7 +310,13 @@
         "www.auto-opciones.com"
       ],
       "frase": "Nosotros te damos las opciones, tú la confianza!",
-      "whatsapp": "812 021 4644"
+      "whatsapp": "812 021 4644",
+      "legales": [
+        {
+          "texto": "Aviso de privacidad",
+          "enlace": "https://auto-opciones.com/aviso-de-privacidad.html"
+        }
+      ]
     }
   ],
   "textos": [

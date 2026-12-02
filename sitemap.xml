@@ -4,4 +4,8 @@
     <loc>https://auto-opciones.com/</loc>
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://auto-opciones.com/aviso-de-privacidad.html</loc>
+    <changefreq>yearly</changefreq>
+  </url>
 </urlset>
