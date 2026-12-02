@@ -146,6 +146,7 @@ En **grupo 7 → Enlaces legales** agrega, por ejemplo, el **Aviso de privacidad
 ## Estadísticas de visitas (opcional)
 En **Configuración del sitio → grupo 9 (Título, descripción y estadísticas)** puedes activar una o varias herramientas. Si dejas todo vacío, el sitio no mide nada.
 
+- **Que no cuenten tus propias visitas:** abre `https://auto-opciones.com/?no_medir=1` una vez en cada navegador y celular que uses (sale un aviso arriba). Para volver a contar: `https://auto-opciones.com/?no_medir=0`. Ojo: el navegador interno de Instagram, Facebook o WhatsApp es aparte; ahí tus visitas sí cuentan.
 - **Umami** (recomendada para empezar; plan gratis): crea tu sitio en umami.is, entra a *Websites → Edit* y copia el **Website ID** en "ID del sitio en Umami". Mide visitas, **cada página interna** (requisitos, fichas, noticias) y los eventos: `lead` (cotizar o pedir preautorización), `compartir`, `financiera`, `whatsapp` (clic en un enlace de WhatsApp), `llamada` y `correo`.
 - **Cloudflare Web Analytics** (gratis): en Cloudflare, *Web Analytics → Add a site* con `auto-opciones.com`, y copia el valor de **token** del fragmento de código en "Código (token) de Cloudflare". Mide visitas y velocidad; no tiene eventos propios.
 - **Plausible** (de pago) o **Google Analytics 4** (usa cookies): también disponibles.

@@ -2,6 +2,18 @@
 (function () {
   if (window.__aoIniciado) return;
   window.__aoIniciado = true;
+  // Excluir visitas propias de Umami sin consola: ?no_medir=1 (activa) o ?no_medir=0 (vuelve a medir) en este navegador.
+  try {
+    const nm = new URLSearchParams(location.search).get('no_medir');
+    if (nm === '1') localStorage.setItem('umami.disabled', '1');
+    else if (nm === '0') localStorage.removeItem('umami.disabled');
+    if (nm === '1' || nm === '0') {
+      const u = new URL(location.href); u.searchParams.delete('no_medir'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+      window.__aoAvisoMedir = nm === '1' ? 'Listo: este navegador ya no cuenta en las estadísticas de Umami.' : 'Listo: este navegador vuelve a contar en las estadísticas de Umami.';
+      const aviso = () => { const d = document.createElement('div'); d.setAttribute('role', 'status'); d.textContent = window.__aoAvisoMedir; d.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#1F3466;color:#fff;padding:12px 18px;border-radius:14px;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center'; document.body.appendChild(d); setTimeout(() => d.remove(), 6000); };
+      if (document.body) aviso(); else document.addEventListener('DOMContentLoaded', aviso);
+    }
+  } catch (e) {}
   const D = { sitio: {}, marcas: [], autos: [], financieras: [], ofertas: [], noticias: [], perfiles: [], anuncios: [] };
   const ARCH = { sitio: 'sitio', marcas: 'marcas', autos: 'autos', financieras: 'financieras', ofertas: 'ofertas', noticias: 'noticias', perfiles: 'requisitos', anuncios: 'anuncios' };
   let listo = false; const subs = new Set();
