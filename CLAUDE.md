@@ -17,7 +17,7 @@ Auto-Opciones es un servicio de intermediación (broker) para comprar autos nuev
 - Los cambios al portal (`index.html`, `ao.js`, `support.js`, `data/`, `assets/`) y a su configuración de CMS (`.pages.yml`) Carlos los autoriza subir directo. Cambios a este archivo, a `.github/` y a `tools/`: están permitidos solo cuando son necesarios para el portal; ante duda, preguntar.
 - **No inventar contenido de agencias ni de la empresa** (requisitos, precios, razón social, RFC, domicilio). Si falta, dejarlo marcado como pendiente.
 - **Precios y fotos de terceros**: no publicarlos sin permiso por escrito de la agencia o marca. Todo dato nuevo lleva su fuente y fecha.
-- `aviso-de-privacidad.html` se publicó el 2-dic-2026 por indicación de Carlos, **sin validación de un asesor legal**, y está enlazado en el pie (`contacto.legales` en `data/sitio.json`). Responsable: Carlos Pérez Torres (nombre comercial Auto-Opciones), "domicilio conocido" en Monterrey, N.L., C.P. 64000, sin RFC, por decisión de Carlos.
+- `aviso-de-privacidad.html` se publicó el 2-dic-2026 por indicación de Carlos, **sin validación de un asesor legal**, y está enlazado en el pie (`contacto.legales` en `data/sitio.json`). Responsable: Carlos Pérez Torres (nombre comercial Auto-Opciones), domicilio en Monterrey, N.L., C.P. 64000, sin RFC, por decisión de Carlos.
 - **El bot de WhatsApp (Assista Auto-Broker) está en otro repositorio** (`carlospt-74/notar-ia`), no aquí.
 
 ## 3. Estructura
