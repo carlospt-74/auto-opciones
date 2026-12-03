@@ -34,7 +34,7 @@
       "titulo": "Tu auto nuevo, con todas las",
       "resaltado": "opciones",
       "titulo_fin": "sobre la mesa.",
-      "subtitulo": "Comparamos agencias y financieras por ti para que compres tu auto nuevo con toda la información.",
+      "subtitulo": "Comparamos agencias y financieras por ti para que compres tu auto nuevo con toda la información. Nuestro servicio no te cuesta nada.",
       "boton_contacto": "Pide tu comparativo por WhatsApp",
       "mensaje_contacto": "Hola, vi su portal y quiero un comparativo para comprar un auto nuevo.",
       "foto": "assets/fotos/fotomty2.jpg",
@@ -156,6 +156,14 @@
       "fondo": "blanco",
       "titulo": "Preguntas frecuentes",
       "preguntas": [
+        {
+          "pregunta": "¿Tiene algún costo usar Auto-Opciones?",
+          "respuesta": "No. No te cobramos nada por comparar, por cotizar ni por ayudarte a avanzar con la agencia y la institución financiera. Lo que pagues por tu auto (enganche, comisión por apertura, seguro u otros cargos) lo pagas a la agencia, al banco o a la aseguradora, no a nosotros."
+        },
+        {
+          "pregunta": "¿Son agencia o banco?",
+          "respuesta": "No. Somos un servicio de intermediación en Monterrey, N.L., que te ayuda a comparar y a avanzar con la agencia y con la institución financiera. Tu crédito lo aprueba y lo otorga la institución financiera. Puedes escribirnos por WhatsApp (812 021 4644) o a hola@auto-opciones.com."
+        },
         {
           "pregunta": "¿La mensualidad que veo es la que voy a pagar?",
           "respuesta": "Es una estimación con una tasa de referencia y está sujeta a aprobación de crédito. La mensualidad final depende de la institución financiera, el enganche, el plazo y otros cargos."
