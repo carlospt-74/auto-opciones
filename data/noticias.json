@@ -2,6 +2,28 @@
   "noticias": [
     {
       "categoria": "Crédito",
+      "titulo": "¿Tu aguinaldo para el enganche? Qué revisar antes",
+      "resumen": "Un enganche más alto reduce lo que financias, pero no debe dejarte sin colchón para enero.",
+      "minutos": 3,
+      "foto": "",
+      "icono": "assets/iconos/credito.svg",
+      "enlace": "",
+      "mostrar": true,
+      "contenido": "Diciembre es buen momento para pensar en el enganche de tu auto, porque llega el aguinaldo. Antes de usarlo, conviene revisar tres cosas.\n\nTu fondo de emergencia. La Condusef recomienda destinar una parte del aguinaldo a un fondo de emergencia. Según El Imparcial, la recomendación es que ese fondo equivalga a entre 3 y 6 meses de gastos básicos. Si poner todo tu aguinaldo en el enganche te deja sin ese colchón, quizá te convenga un enganche menor.\n\nTus deudas caras. La Condusef también sugiere priorizar el pago de deudas, en especial tarjetas de crédito y préstamos personales. Si tienes saldos con intereses altos, compara: a veces conviene más liquidarlos que subir el enganche.\n\nLos gastos de enero. La Condusef recomienda separar dinero para los gastos de inicio de año. En Nuevo León, el refrendo vehicular debe pagarse a más tardar el último día hábil de marzo, según la ley del Instituto de Control Vehicular. Si compras auto nuevo, pregunta también cuánto te costarán las placas, el seguro y el primer servicio.\n\nCómo decidir el monto. Un enganche mayor reduce lo que financias, y con eso bajan la mensualidad y los intereses que pagas en total. Pide a la financiera dos cotizaciones con el mismo auto y el mismo plazo, una con cada enganche, y compara el pago total y el CAT, no solo la mensualidad.\n\nEste texto es informativo y no sustituye la asesoría financiera, fiscal o legal.\n\nFuentes consultadas:\nUnoTV, «¿Ya llegó tu aguinaldo? 5 acciones para evitar que se esfume antes de enero»: https://www.unotv.com/negocios/5-acciones-cuidar-aguinaldo-evitar-cuesta-enero/\nEl Imparcial, «Consejos para que el aguinaldo no se desperdicie, según la Condusef»: https://www.elimparcial.com/dinero/2025/12/05/consejos-para-que-el-aguinaldo-no-se-desperdicie-segun-la-condusef/\nH. Congreso de Nuevo León, «Ley que crea el Instituto de Control Vehicular del Estado de Nuevo León»: https://www.hcnl.gob.mx/trabajo_legislativo/leyes/leyes/ley_que_crea_el_instituto_de_control_vehicular_del_estado_de_nuevo_leon/"
+    },
+    {
+      "categoria": "Compra",
+      "titulo": "¿Comprar auto en diciembre o en enero?",
+      "resumen": "Año-modelo, promociones por escrito y gastos de inicio de año: lo que cambia entre un mes y otro.",
+      "minutos": 3,
+      "foto": "",
+      "icono": "assets/iconos/credito.svg",
+      "enlace": "",
+      "mostrar": true,
+      "contenido": "No hay un mes perfecto para comprar auto. Lo que cambia entre diciembre y enero son el año-modelo de las unidades, las promociones y tus gastos. Esto es lo que conviene revisar.\n\nAño-modelo. En México, la norma NOM-160-SCFI considera auto nuevo al que se vende por primera vez, con no más de 1,000 kilómetros recorridos y del año modelo en curso o el siguiente. A fin de año pueden convivir unidades de dos años-modelo: confirma en la cotización y en la factura cuál es el tuyo, para comparar autos equivalentes.\n\nPromociones por escrito. Pide por escrito cualquier descuento, bono o tasa promocional, con su vigencia y sus condiciones. Según las recomendaciones de la Profeco, el vendedor debe entregarte la factura o comprobante, y conviene revisar los datos del auto: número de identificación vehicular, garantía, marca, versión, modelo, año y color.\n\nTus gastos. Si compras en diciembre, el aguinaldo puede ayudarte con el enganche, pero enero trae pagos como el refrendo; en Nuevo León se paga a más tardar el último día hábil de marzo. Si compras en enero, ya conoces esos gastos y puedes decidir el enganche con más claridad.\n\nCompara igual en cualquier mes: mismo auto, mismo enganche y mismo plazo. Revisa el CAT, la comisión por apertura y si el seguro va incluido.\n\nEste texto es informativo y no sustituye la asesoría financiera, fiscal o legal.\n\nFuentes consultadas:\nSecretaría de Economía, «NOM-160-SCFI-2014»: https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/160scfi2014.pdf\nBBVA, «Todo lo que necesitas saber al comprar auto» (recomendaciones de la Profeco): https://www.bbva.mx/educacion-financiera/seguros/seguro-auto/todo-lo-que-necesitas-saber-al-comprar-auto.html\nH. Congreso de Nuevo León, «Ley que crea el Instituto de Control Vehicular del Estado de Nuevo León»: https://www.hcnl.gob.mx/trabajo_legislativo/leyes/leyes/ley_que_crea_el_instituto_de_control_vehicular_del_estado_de_nuevo_leon/"
+    },
+    {
+      "categoria": "Crédito",
       "titulo": "CAT, tasa y comisión: qué revisar antes de firmar",
       "resumen": "La tasa más baja no siempre es el crédito más barato. Te explicamos cómo leer el Costo Anual Total.",
       "minutos": 3,
