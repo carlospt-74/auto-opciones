@@ -73,7 +73,7 @@ def fuente_html(linea):
     return '<li>%s</li>' % enlazar(linea)
 
 
-def plantilla(sitio, *, titulo, descripcion, ruta, cuerpo, imagen=None, jsonld=None):
+def plantilla(sitio, *, titulo, descripcion, ruta, cuerpo, imagen=None, jsonld=None, con_cta=True):
     contacto = uno(sitio.get('contacto'))
     analitica = uno(sitio.get('ajustes')).get('analitica') or {}
     colores = uno(sitio.get('colores'))
@@ -104,7 +104,7 @@ def plantilla(sitio, *, titulo, descripcion, ruta, cuerpo, imagen=None, jsonld=N
                     'data-cf-beacon=\'{"token": "%s"}\'></script>\n' % analitica['cloudflare_token'])
     ld = ('<script type="application/ld+json">%s</script>\n' % json.dumps(jsonld, ensure_ascii=False)) if jsonld else ''
     cta = ''
-    if wa:
+    if wa and con_cta:
         msg = 'Hola, vi su página "%s" y quiero un comparativo para comprar un auto nuevo.' % titulo
         cta = ('<section class="cta"><p>¿Quieres que comparemos opciones para ti?</p>'
                '<a class="boton" href="https://wa.me/%s?text=%s" rel="noopener" target="_blank" '
@@ -160,16 +160,17 @@ ul.lista li{{margin:6px 0}}
 .boton{{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:14px;min-height:48px}}
 .boton:hover{{color:#fff;background:#16264b}}
 .secundario{{display:inline-block;margin-top:14px;font-weight:600}}
+.contactos{{display:grid;gap:12px;margin:8px 0 8px}}.contactos a{{display:flex;flex-direction:column;border:1px solid #E6E8EF;border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--azul)}}.contactos a:hover{{border-color:var(--naranja)}}.contactos strong{{font-size:18px;font-weight:600}}.contactos span{{color:var(--gris);font-size:15px}}
+ol.pasos{{padding-left:20px}}ol.pasos li{{margin:10px 0}}
 footer{{background:#F7F5F2;border-top:1px solid #E6E8EF;font-size:15px;color:var(--gris)}}
 footer .pie{{max-width:1080px;margin:0 auto;padding:24px 16px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}}
 footer .pie div{{display:flex;flex-wrap:wrap;gap:8px 16px}}
-@media (max-width:560px){{.barra{{gap:10px}}.barra img{{height:22px;width:auto}}.barra nav{{gap:10px;font-size:14px}}}}
-@media (max-width:360px){{.barra{{flex-wrap:wrap}}}}
+@media (max-width:560px){{.barra{{flex-wrap:wrap;gap:8px}}.barra img{{height:24px;width:auto}}.barra nav{{width:100%;gap:16px;font-size:15px;overflow-x:auto}}}}
 </style>
 {scripts}{ld}</head>
 <body>
 <header><div class="barra"><a href="/" aria-label="Auto-Opciones, inicio"><img src="/AutoOpciones_Logo/02_solo-texto/AutoOpciones_02_solo-texto.svg" alt="Auto-Opciones" width="170" height="28"></a>
-<nav aria-label="Secciones"><a href="/">Catálogo</a><a href="/noticias/">Noticias</a><a href="/requisitos/">Requisitos</a></nav></div></header>
+<nav aria-label="Secciones"><a href="/">Catálogo</a><a href="/noticias/">Noticias</a><a href="/requisitos/">Requisitos</a><a href="/contacto/">Contacto</a></nav></div></header>
 <main>
 {cuerpo}
 {cta}
@@ -191,7 +192,7 @@ def organizacion(sitio):
            'url': SITIO + '/', 'logo': SITIO + '/AutoOpciones_Logo/02_solo-texto/AutoOpciones_02_solo-texto.svg',
            'image': SITIO + '/assets/AutoOpciones_og.png',
            'description': 'Bróker de autos nuevos en Monterrey: comparamos agencias y financieras para que compres tu auto con toda la información.',
-           'areaServed': {'@type': 'City', 'name': 'Monterrey'}}
+           'areaServed': {'@type': 'AdministrativeArea', 'name': 'Monterrey y su área metropolitana, Nuevo León'}}
     if ct.get('frase'):
         org['slogan'] = ct['frase']
     if len(tel) == 10:
@@ -238,7 +239,7 @@ def main():
     urls = ['/']
 
     # Limpia lo generado antes, para que una nota borrada o renombrada no deje su página vieja.
-    for carpeta in ('noticias', 'requisitos'):
+    for carpeta in ('noticias', 'requisitos', 'contacto'):
         shutil.rmtree(os.path.join(RAIZ, carpeta), ignore_errors=True)
 
     # ---- Noticias
@@ -337,6 +338,42 @@ def main():
                                            descripcion='Documentos y condiciones de referencia para pedir un crédito de auto según tu perfil: persona física, con actividad empresarial, persona moral o arrendamiento.',
                                            ruta='/requisitos/', cuerpo=cuerpo))
         urls.append('/requisitos/')
+
+    # ---- Contacto
+    ct = uno(sitio.get('contacto'))
+    wa = re.sub(r'\D', '', ct.get('whatsapp') or ct.get('telefono') or '')
+    wa = ('52' + wa) if len(wa) == 10 else wa
+    tel = re.sub(r'\D', '', ct.get('telefono') or '')
+    correo = (ct.get('correos') or [''])[0]
+    items = []
+    if wa:
+        items.append('<a href="https://wa.me/%s?text=%s" rel="noopener" target="_blank" data-umami-event="whatsapp" data-umami-event-origen="contacto"><strong>WhatsApp</strong><span>%s · la forma más rápida de pedir tu comparativo</span></a>'
+                     % (wa, urllib.parse.quote('Hola, quiero un comparativo para comprar un auto nuevo.'), e(ct.get('whatsapp') or ct.get('telefono') or '')))
+    if len(tel) == 10:
+        items.append('<a href="tel:+52%s" data-umami-event="llamada" data-umami-event-origen="contacto"><strong>Llámanos</strong><span>%s</span></a>' % (tel, e(ct.get('telefono'))))
+    if correo:
+        items.append('<a href="mailto:%s" data-umami-event="correo" data-umami-event-origen="contacto"><strong>Correo</strong><span>%s</span></a>' % (e(correo), e(correo)))
+    pasos = next((x.get('pasos') for x in sitio.get('secciones', []) if x.get('tipo') == 'como_funciona'), []) or []
+    cuerpo = ('<nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> › Contacto</nav>\n'
+              '<h1>Contacto</h1>\n'
+              '<p class="lead">Escríbenos y te ayudamos a comparar opciones de agencias y financieras para tu auto nuevo. '
+              'Atendemos Monterrey y su área metropolitana.</p>\n'
+              '<div class="contactos">%s</div>\n' % ''.join(items))
+    if pasos:
+        cuerpo += '<h2>Cómo trabajamos</h2>\n<ol class="pasos">%s</ol>\n' % ''.join(
+            '<li><strong>%s.</strong> %s</li>' % (e(x.get('titulo', '')), e(x.get('texto', ''))) for x in pasos)
+    redes_ct = [(r, n) for r in (ct.get('redes') or []) for d, n in (('facebook.com', 'Facebook'), ('instagram.com', 'Instagram'), ('tiktok.com', 'TikTok')) if d in r]
+    if redes_ct:
+        cuerpo += '<h2>Síguenos</h2>\n<p>%s</p>\n' % ' · '.join('<a href="%s" rel="noopener" target="_blank">%s</a>' % (e(r), n) for r, n in redes_ct)
+    legales = ct.get('legales') or []
+    if legales:
+        cuerpo += '<p class="aviso">Cuando nos escribes, tratamos tus datos conforme a nuestro <a href="%s">%s</a>.</p>' % (e(legales[0].get('enlace', '')), e(legales[0].get('texto', 'aviso de privacidad').lower()))
+    ld_ct = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'ContactPage', 'name': 'Contacto · Auto-Opciones', 'url': SITIO + '/contacto/', 'about': {'@id': ORG_ID}, 'inLanguage': 'es-MX'},
+        organizacion(sitio)]}
+    escribir('/contacto/', plantilla(sitio, titulo='Contacto', ruta='/contacto/', cuerpo=cuerpo, jsonld=ld_ct, con_cta=False,
+                                     descripcion='Contacta a Auto-Opciones por WhatsApp, teléfono o correo. Bróker de autos nuevos en Monterrey y su área metropolitana.'))
+    urls.append('/contacto/')
 
     actualizar_index(sitio)
 

@@ -18,6 +18,10 @@
         {
           "texto": "Noticias y tips",
           "destino": "pagina:noticias"
+        },
+        {
+          "texto": "Contacto",
+          "destino": "pagina:contacto"
         }
       ],
       "boton_menu": {
