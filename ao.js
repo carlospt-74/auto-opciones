@@ -313,7 +313,7 @@
       return e;
     }
     if (p[0] === 'auto' && p[1]) return { page: 'inicio', ficha: p[1], menu: false };
-    if (p[0] === 'noticia' && p[1]) return { page: 'noticia', nid: p[1], ficha: null, menu: false };
+    if (p[0] === 'noticia' && p[1]) { try { location.replace('/noticias/' + encodeURIComponent(p[1]) + '/'); } catch (e) {} return { page: 'noticia', nid: p[1], ficha: null, menu: false }; }  // las notas viven en páginas propias (tools/generar-paginas.py)
     return { page: 'inicio', ficha: null, menu: false };
   };
   // Permite activar con Enter o Espacio los elementos que funcionan como botón pero no son <button>.
@@ -659,7 +659,7 @@
       finDetalle: finSel ? String(finSel.detalle || '').trim() : '', hayFinDetalle: !!(finSel && String(finSel.detalle || '').trim()),
       finEnlace, hayFinEnlace: !!finEnlace, finVolver: () => set({ finVer: null }),
       noticias: NOTICIAS.map(n => ({ cat: n.categoria, t: n.titulo, d: n.resumen, foto: n.foto || '', icono: n.icono || '', slug: n.slug, clic: n.clic, cursor: n.clic ? 'pointer' : 'default', rol: n.clic ? 'link' : 'group', tab: n.clic ? '0' : '',
-        abrir: () => { if (n.tieneTexto) { set({ page: 'noticia', nid: n.slug, menu: false }); window.scrollTo(0, 0); } else if (n.tieneEnlace) window.open(n.enlace, /^https?:/.test(n.enlace) ? '_blank' : '_self', 'noopener'); } })),
+        abrir: () => { if (n.tieneTexto) { location.href = '/noticias/' + n.slug + '/'; } else if (n.tieneEnlace) window.open(n.enlace, /^https?:/.test(n.enlace) ? '_blank' : '_self', 'noopener'); } })),
       isNoticia: st.page === 'noticia', noticiaOk: !!NOT, noticiaNo: !NOT, art: NOT ? { t: NOT.titulo, cat: NOT.categoria, foto: NOT.foto || '', hayFoto: !!NOT.foto, d: NOT.resumen || '', hayMin: !!+NOT.minutos, min: NOT.minutos + ' ' + T.min_lectura, ps: String(NOT.contenido || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(t => ({ t, partes: t.split(/(https?:\/\/[^\s]+)/g).filter(Boolean).map(x => /^https?:\/\//.test(x) ? { t: x, link: true, nolink: false } : { t: x, link: false, nolink: true }) })) } : {},
       cotizarGeneral: () => lead('marca', llenar(MSG.marca, { marca: 'auto' })), goNoticias: () => { set({ page: 'inicio', nid: null, menu: false }); scrollA('noticias'); },
       reqTabs: PER.map(r => ({ label: r.pestana, active: r.id === req.id, inactive: r.id !== req.id, pick: () => set({ req: r.id }), ir: () => { set({ req: r.id }); ir('pagina:requisitos'); } })),

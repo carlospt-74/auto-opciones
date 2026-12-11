@@ -1,0 +1,33 @@
+# Genera las páginas estáticas de noticias y requisitos (para Google) y sitemap.xml
+# cuando cambian sus datos en el CMS. Script: tools/generar-paginas.py
+name: Generar páginas
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/noticias.json', 'data/requisitos.json', 'data/sitio.json', 'tools/generar-paginas.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generar-paginas
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar páginas
+        run: python3 tools/generar-paginas.py
+      - name: Publicar si cambió algo
+        run: |
+          git add -A noticias requisitos sitemap.xml
+          if git diff --cached --quiet; then echo "Las páginas ya estaban al día."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiza páginas de noticias y requisitos (generadas desde data/)"
+          git pull --rebase origin main
+          git push origin HEAD:main

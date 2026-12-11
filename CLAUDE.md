@@ -34,12 +34,13 @@ aviso-de-privacidad.html  aviso de privacidad publicado (2-dic-2026), enlazado e
 404.html, robots.txt, sitemap.xml
 GUIA-CMS.md             guía para Carlos y Omar. Actualízala cuando cambies algo visible en el CMS
 .pages.yml              configuración de Pages CMS (única copia)
-tools/                  importar-autos.py, generar-autos.py, sincronizar-listas.py, optimizar-fotos.py, plantilla-autos.xlsx
-.github/workflows/      generar-autos.yml, revisar-precios.yml
+noticias/, requisitos/  páginas estáticas para Google, GENERADAS por tools/generar-paginas.py (Action "Generar páginas"); no editarlas a mano
+tools/                  importar-autos.py, generar-autos.py, generar-paginas.py, sincronizar-listas.py, optimizar-fotos.py, plantilla-autos.xlsx
+.github/workflows/      generar-autos.yml, generar-paginas.yml, revisar-precios.yml
 .github/scripts/        revisar_precios.py
 CNAME                   auto-opciones.com (no tocar)
 ```
-Rutas del portal (hash): `#/`, `#/requisitos[/perfil]`, `#/auto/<id>`, `#/noticia/<slug>`, `#/comparar/<id1,id2,id3>`. Las vistas se mandan a la analítica como rutas virtuales.
+Rutas del portal (hash): `#/`, `#/requisitos[/perfil]`, `#/auto/<id>`, `#/comparar/<id1,id2,id3>`; `#/noticia/<slug>` redirige a `/noticias/<slug>/`. Desde el 11-dic-2026 las noticias y los requisitos tienen además páginas estáticas propias (`/noticias/<slug>/`, `/requisitos/<perfil>/`) que genera `tools/generar-paginas.py` desde `data/`, junto con `sitemap.xml`. Las vistas se mandan a la analítica como rutas virtuales.
 
 ## 4. Pages CMS (cómo se administra)
 - Carlos y Omar editan en https://app.pagescms.org; cada guardado es un **commit directo a `main`** (mensajes tipo "Actualiza … (desde Pages CMS)"). Por eso `main` cambia sin avisar: haz `git fetch` antes de trabajar.
@@ -81,4 +82,5 @@ Trabajar en la rama que asigne la sesión → commits pequeños con mensaje en e
 - Financieras: tasas de Santander, Scotiabank y Banregio salen de ofertas ya vencidas; Banamex y HSBC están ocultas sin tasas oficiales vigentes (HSBC Inmediauto aparece cerrado a nueva originación en la ficha de CONDUSEF).
 - Anuncios: verificar el texto del anuncio de Afirme; revisión legal del término "Publicidad". Con "reducir movimiento" el reel y los anuncios rotan sin animación y sin botón de pausa: evaluar agregarlo.
 - Leer el catálogo público de una agencia (Nissan Rivero) con Firecrawl (hay un permiso escrito pendiente y los datos no se publican hasta tenerlo; las páginas de modelo siguen el patrón `/nissan/catalogo/nuevos/nissan-<modelo>-<año>/` y tienen un PDF de catálogo con ficha técnica; falta el precio por versión).
-- Año y vigencia de los autos (algunos no los tienen); páginas propias por noticia.
+- Año y vigencia de los autos (algunos no los tienen).
+- Requisitos: Omar debe confirmar la opinión de cumplimiento SAT (32-D) y los perfiles de persona moral y arrendamiento (BBVA, Banorte y Afirme no los publican).

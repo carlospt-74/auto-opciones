@@ -240,3 +240,7 @@ Cada vez que guardas en el CMS se crea un registro en GitHub con un mensaje en e
 ## Ten en cuenta
 - Los precios, tasas y requisitos que vienen de ejemplo deben validarse antes de publicar.
 - El **Id** de autos, financieras, perfiles y anuncios no debe repetirse ni llevar espacios.
+
+## Páginas de noticias y requisitos en Google
+- Cada nota y cada perfil de requisitos tiene su propia página (`auto-opciones.com/noticias/...` y `auto-opciones.com/requisitos/...`). Se generan solas: al guardar una nota o un requisito en el CMS, la Action "Generar páginas" las actualiza en un par de minutos.
+- Una nota oculta (Mostrar apagado) o sin texto no tiene página. Si cambias el título de una nota, cambia también su dirección.
