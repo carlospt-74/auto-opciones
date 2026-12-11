@@ -39,6 +39,7 @@ content:
                   values:
                     - { value: "pagina:inicio", label: "Inicio" }
                     - { value: "pagina:requisitos", label: "Página de requisitos" }
+                    - { value: "pagina:noticias", label: "Página de noticias" }
                     - { value: "seccion:banner", label: "Sección: Banner" }
                     - { value: "seccion:marcas", label: "Sección: Explora tu marca" }
                     - { value: "seccion:comparador", label: "Sección: Comparador" }

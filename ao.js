@@ -416,7 +416,8 @@
     const ir = d => {
       d = String(d || '');
       if (/^(https?:|mailto:|tel:)/.test(d)) { window.open(d, /^https?:/.test(d) ? '_blank' : '_self'); return; }
-      if (d === 'pagina:requisitos') { location.href = '/requisitos/'; return; }  // páginas propias sin # (tools/generar-paginas.py); la lista interactiva sigue en #/requisitos
+      if (d === 'pagina:requisitos') { location.href = '/requisitos/'; return; }
+      if (d === 'pagina:noticias') { location.href = '/noticias/'; return; }  // páginas propias sin # (tools/generar-paginas.py); la lista interactiva sigue en #/requisitos
       set({ page: 'inicio', menu: false });
       if (d.indexOf('seccion:') === 0) scrollA(d.slice(8)); else window.scrollTo(0, 0);
     };

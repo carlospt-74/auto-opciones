@@ -17,7 +17,7 @@
         },
         {
           "texto": "Noticias y tips",
-          "destino": "seccion:noticias"
+          "destino": "pagina:noticias"
         }
       ],
       "boton_menu": {
