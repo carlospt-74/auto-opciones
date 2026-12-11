@@ -197,6 +197,7 @@
     credito: 'Hola, quiero iniciar mi preautorización de crédito. Perfil: {perfil}. Documentos listos: {listos}. {faltan}'
   };
   const llenar = (tpl, v) => String(tpl).replace(/\{(\w+)\}/g, (_, k) => v[k] != null ? v[k] : '').replace(/\s+([.,?!])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+  const SLUG_REQ = { pf: 'persona-fisica', pfae: 'persona-fisica-con-actividad-empresarial', pm: 'persona-moral', ap: 'arrendamiento-puro', af: 'arrendamiento-financiero' };  // igual que SLUG_PERFIL de tools/generar-paginas.py
   const norm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const compacto = x => norm(x).replace(/[^a-z0-9]/g, '');  // sin espacios ni guiones: "xtrail" encuentra "X-Trail"
   const slug = x => norm(x).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
@@ -415,7 +416,7 @@
     const ir = d => {
       d = String(d || '');
       if (/^(https?:|mailto:|tel:)/.test(d)) { window.open(d, /^https?:/.test(d) ? '_blank' : '_self'); return; }
-      if (d === 'pagina:requisitos') { set({ page: 'req', menu: false }); window.scrollTo(0, 0); return; }
+      if (d === 'pagina:requisitos') { location.href = '/requisitos/'; return; }  // páginas propias sin # (tools/generar-paginas.py); la lista interactiva sigue en #/requisitos
       set({ page: 'inicio', menu: false });
       if (d.indexOf('seccion:') === 0) scrollA(d.slice(8)); else window.scrollTo(0, 0);
     };
@@ -662,7 +663,7 @@
         abrir: () => { if (n.tieneTexto) { location.href = '/noticias/' + n.slug + '/'; } else if (n.tieneEnlace) window.open(n.enlace, /^https?:/.test(n.enlace) ? '_blank' : '_self', 'noopener'); } })),
       isNoticia: st.page === 'noticia', noticiaOk: !!NOT, noticiaNo: !NOT, art: NOT ? { t: NOT.titulo, cat: NOT.categoria, foto: NOT.foto || '', hayFoto: !!NOT.foto, d: NOT.resumen || '', hayMin: !!+NOT.minutos, min: NOT.minutos + ' ' + T.min_lectura, ps: String(NOT.contenido || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(t => ({ t, partes: t.split(/(https?:\/\/[^\s]+)/g).filter(Boolean).map(x => /^https?:\/\//.test(x) ? { t: x, link: true, nolink: false } : { t: x, link: false, nolink: true }) })) } : {},
       cotizarGeneral: () => lead('marca', llenar(MSG.marca, { marca: 'auto' })), goNoticias: () => { set({ page: 'inicio', nid: null, menu: false }); scrollA('noticias'); },
-      reqTabs: PER.map(r => ({ label: r.pestana, active: r.id === req.id, inactive: r.id !== req.id, pick: () => set({ req: r.id }), ir: () => { set({ req: r.id }); ir('pagina:requisitos'); } })),
+      reqTabs: PER.map(r => ({ label: r.pestana, active: r.id === req.id, inactive: r.id !== req.id, pick: () => set({ req: r.id }), ir: () => { location.href = '/requisitos/' + (SLUG_REQ[r.id] || '') + (SLUG_REQ[r.id] ? '/' : ''); } })),
       rq: { titulo: rq.titulo || '', resaltado: rq.resaltado || '', nota: rq.nota || '', boton: rq.boton || 'Solicitar preautorización', aviso: rq.aviso || '' },
       hayLeyenda: !!String(T.leyenda_mensualidad || '').trim() && !esContado,
       hayReqPub: !!reqPub, reqPub: reqPub || {},

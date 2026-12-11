@@ -40,7 +40,7 @@ tools/                  importar-autos.py, generar-autos.py, generar-paginas.py,
 .github/scripts/        revisar_precios.py
 CNAME                   auto-opciones.com (no tocar)
 ```
-Rutas del portal (hash): `#/`, `#/requisitos[/perfil]`, `#/auto/<id>`, `#/comparar/<id1,id2,id3>`; `#/noticia/<slug>` redirige a `/noticias/<slug>/`. Desde el 11-dic-2026 las noticias y los requisitos tienen además páginas estáticas propias (`/noticias/<slug>/`, `/requisitos/<perfil>/`) que genera `tools/generar-paginas.py` desde `data/`, junto con `sitemap.xml`. Las vistas se mandan a la analítica como rutas virtuales.
+Rutas del portal (hash): `#/`, `#/requisitos[/perfil]`, `#/auto/<id>`, `#/comparar/<id1,id2,id3>`; `#/noticia/<slug>` redirige a `/noticias/<slug>/`. Los enlaces del portal a Requisitos (menú, botón del encabezado y pestañas de la portada) llevan a las páginas sin `#` (`/requisitos/…`); la lista interactiva sigue en `#/requisitos/<id>` y se abre desde esas páginas (11-dic-2026). Desde el 11-dic-2026 las noticias y los requisitos tienen además páginas estáticas propias (`/noticias/<slug>/`, `/requisitos/<perfil>/`) que genera `tools/generar-paginas.py` desde `data/`, junto con `sitemap.xml`. Las vistas se mandan a la analítica como rutas virtuales.
 
 ## 4. Pages CMS (cómo se administra)
 - Carlos y Omar editan en https://app.pagescms.org; cada guardado es un **commit directo a `main`** (mensajes tipo "Actualiza … (desde Pages CMS)"). Por eso `main` cambia sin avisar: haz `git fetch` antes de trabajar.
