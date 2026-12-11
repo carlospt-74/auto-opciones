@@ -9,16 +9,17 @@
         "Identificación oficial vigente (INE o pasaporte)",
         "CURP",
         "Comprobante de domicilio no mayor a 3 meses",
-        "Comprobantes de ingresos de los últimos 3 meses (recibos de nómina o estados de cuenta)",
+        "Comprobantes de ingresos de los últimos 1 a 3 meses, según la financiera (recibos de nómina o estados de cuenta)",
         "Constancia de situación fiscal (RFC)",
         "Solicitud de crédito firmada",
         "Autorización de consulta al Buró de Crédito",
-        "Dos referencias personales"
+        "Referencias personales (algunas financieras las piden)"
       ],
       "condiciones": [
-        "Edad de 21 a 70 años",
-        "Antigüedad laboral mínima de 1 año",
-        "Enganche desde 10%"
+        "Edad desde 18 años; la edad máxima depende de la financiera y del plazo",
+        "Antigüedad laboral de 9 meses a 1 año, según la financiera",
+        "Enganche desde 10%, según la financiera y el plan",
+        "Algunas financieras piden un ingreso mínimo"
       ]
     },
     {
@@ -31,15 +32,16 @@
         "Comprobante de domicilio fiscal y particular no mayor a 3 meses",
         "Constancia de situación fiscal",
         "Opinión de cumplimiento del SAT (32-D) positiva",
-        "Declaraciones anuales de los últimos 2 ejercicios",
-        "Estados de cuenta bancarios de los últimos 6 meses",
+        "Declaración anual del último ejercicio (algunas financieras piden 2) y parciales del año en curso",
+        "Estados de cuenta bancarios de los últimos 3 a 6 meses",
         "Solicitud de crédito firmada",
         "Autorización de consulta al Buró de Crédito"
       ],
       "condiciones": [
         "Antigüedad mínima de 2 años en la actividad",
         "Ingresos comprobables vía declaraciones o estados de cuenta",
-        "Factura del auto a nombre del contribuyente"
+        "Factura del auto a nombre del contribuyente",
+        "Edad desde 22 años en algunas financieras"
       ]
     },
     {
