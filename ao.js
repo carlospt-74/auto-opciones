@@ -277,7 +277,7 @@
   function datosEstructurados() {
     try {
       const sd = D.sitio, ct = sd.contacto || {}, abs = u => { try { return new URL(u, location.href).href; } catch (e) { return undefined; } };
-      const org = { '@type': 'Organization', name: 'Auto-Opciones', url: location.origin + location.pathname, logo: sd.logo ? abs(sd.logo) : undefined };
+      const org = { '@type': 'Organization', '@id': 'https://auto-opciones.com/#organizacion', name: 'Auto-Opciones', url: location.origin + location.pathname, logo: sd.logo ? abs(sd.logo) : undefined };
       const contactPoint = { '@type': 'ContactPoint', contactType: 'customer service', areaServed: 'MX', availableLanguage: 'es', telephone: telHref(ct.telefono).replace(/^tel:/, '') || undefined, email: lst(ct.correos)[0] || undefined };
       if (contactPoint.telephone || contactPoint.email) org.contactPoint = contactPoint;
       const sameAs = lst(ct.redes).filter(v => /^https?:\/\//i.test(v)); if (sameAs.length) org.sameAs = sameAs;

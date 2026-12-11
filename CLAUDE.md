@@ -35,6 +35,7 @@ aviso-de-privacidad.html  aviso de privacidad publicado (2-dic-2026), enlazado e
 GUIA-CMS.md             guía para Carlos y Omar. Actualízala cuando cambies algo visible en el CMS
 .pages.yml              configuración de Pages CMS (única copia)
 noticias/, requisitos/  páginas estáticas para Google, GENERADAS por tools/generar-paginas.py (Action "Generar páginas"); no editarlas a mano
+                        (el script también escribe en index.html la ficha schema.org de la empresa, entre <!-- org-jsonld:inicio/fin -->)
 tools/                  importar-autos.py, generar-autos.py, generar-paginas.py, sincronizar-listas.py, optimizar-fotos.py, plantilla-autos.xlsx
 .github/workflows/      generar-autos.yml, generar-paginas.yml, revisar-precios.yml
 .github/scripts/        revisar_precios.py

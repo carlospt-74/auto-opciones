@@ -180,6 +180,47 @@ footer .pie div{{display:flex;flex-wrap:wrap;gap:8px 16px}}
 '''
 
 
+ORG_ID = SITIO + '/#organizacion'
+
+
+def organizacion(sitio):
+    """Ficha de la empresa (schema.org) con los datos de contacto y redes del CMS."""
+    ct = uno(sitio.get('contacto'))
+    tel = re.sub(r'\D', '', ct.get('telefono') or '')
+    org = {'@type': 'Organization', '@id': ORG_ID, 'name': 'Auto-Opciones', 'alternateName': 'Auto Opciones',
+           'url': SITIO + '/', 'logo': SITIO + '/AutoOpciones_Logo/02_solo-texto/AutoOpciones_02_solo-texto.svg',
+           'image': SITIO + '/assets/AutoOpciones_og.png',
+           'description': 'Bróker de autos nuevos en Monterrey: comparamos agencias y financieras para que compres tu auto con toda la información.',
+           'areaServed': {'@type': 'City', 'name': 'Monterrey'}}
+    if ct.get('frase'):
+        org['slogan'] = ct['frase']
+    if len(tel) == 10:
+        org['telephone'] = '+52' + tel
+    correos = ct.get('correos') or []
+    if correos:
+        org['email'] = correos[0]
+    redes = [r for r in (ct.get('redes') or []) if re.match(r'https?://', r)]
+    if redes:
+        org['sameAs'] = redes
+    return org
+
+
+def actualizar_index(sitio):
+    """Escribe la ficha de la empresa en index.html (entre marcas) para que Google la lea sin JavaScript."""
+    ruta = os.path.join(RAIZ, 'index.html')
+    with open(ruta, encoding='utf-8') as f:
+        html_idx = f.read()
+    bloque = ('<!-- org-jsonld:inicio (lo escribe tools/generar-paginas.py; no editar a mano) -->\n'
+              '<script type="application/ld+json">%s</script>\n<!-- org-jsonld:fin -->'
+              % json.dumps(dict({'@context': 'https://schema.org'}, **organizacion(sitio)), ensure_ascii=False))
+    if '<!-- org-jsonld:inicio' in html_idx:
+        html_idx = re.sub(r'<!-- org-jsonld:inicio.*?<!-- org-jsonld:fin -->', lambda m: bloque, html_idx, flags=re.S)
+    else:
+        html_idx = html_idx.replace('</head>', bloque + '\n</head>', 1)
+    with open(ruta, 'w', encoding='utf-8') as f:
+        f.write(html_idx)
+
+
 def escribir(ruta_rel, contenido):
     destino = os.path.join(RAIZ, ruta_rel.strip('/'), 'index.html')
     os.makedirs(os.path.dirname(destino), exist_ok=True)
@@ -203,6 +244,7 @@ def main():
     # ---- Noticias
     visibles = [n for n in notas if n.get('mostrar', True) is not False and str(n.get('contenido') or '').strip()]
     tarjetas = []
+    notas_pag = []
     for n in visibles:
         s = slug(n['titulo'])
         ruta = '/noticias/%s/' % s
@@ -226,10 +268,20 @@ def main():
         cuerpo += '</article>'
         ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': n['titulo'][:110],
               'description': n.get('resumen', ''), 'inLanguage': 'es-MX', 'mainEntityOfPage': SITIO + ruta,
-              'author': {'@type': 'Organization', 'name': 'Auto-Opciones', 'url': SITIO + '/'},
-              'publisher': {'@type': 'Organization', 'name': 'Auto-Opciones', 'url': SITIO + '/'}}
+              'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}}
         if foto:
             ld['image'] = [foto]
+        notas_pag.append((n, s, ruta, cuerpo, foto, ld))
+    # Segunda pasada: cada nota enlaza a 3 relacionadas (misma categoría primero, luego las más recientes).
+    for n, s, ruta, cuerpo, foto, ld in notas_pag:
+        otras = [x for x in notas_pag if x[0] is not n]
+        otras.sort(key=lambda x: 0 if str(x[0].get('categoria', '')).lower() == str(n.get('categoria', '')).lower() else 1)
+        if otras:
+            cuerpo += ('\n<h2>También te puede interesar</h2>\n<ul class="tarjetas">%s</ul>'
+                       % ''.join('<li><a href="%s"><strong>%s</strong><span>%s</span></a></li>'
+                                 % (x[2], e(x[0]['titulo']), e(x[0].get('resumen', ''))) for x in otras[:3]))
+        ld = {'@context': 'https://schema.org', '@graph': [dict(ld, **{'@context': None}), organizacion(sitio)]}
+        ld['@graph'][0].pop('@context', None)
         escribir(ruta, plantilla(sitio, titulo=n['titulo'], descripcion=n.get('resumen') or n['titulo'], ruta=ruta,
                                  cuerpo=cuerpo, imagen=foto, jsonld=ld))
         urls.append(ruta)
@@ -285,6 +337,8 @@ def main():
                                            descripcion='Documentos y condiciones de referencia para pedir un crédito de auto según tu perfil: persona física, con actividad empresarial, persona moral o arrendamiento.',
                                            ruta='/requisitos/', cuerpo=cuerpo))
         urls.append('/requisitos/')
+
+    actualizar_index(sitio)
 
     # ---- sitemap.xml (conserva el aviso de privacidad y cualquier página fija listada en EXTRA)
     extra = ['/aviso-de-privacidad.html']
